@@ -45,4 +45,7 @@ jobs:
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # First publish only: a new package cannot use trusted publishing until it exists on npm.
+          # Remove the NPM_TOKEN environment secret after 0.1.0; later releases use OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
