@@ -49,6 +49,7 @@ jobs:
           - { name: React 18, suffix: '-react18' }
           - { name: Vue, suffix: '-vue' }
           - { name: Svelte, suffix: '-svelte' }
+          - { name: Solid (core only), suffix: '-solid' }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

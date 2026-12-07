@@ -30,6 +30,13 @@ export default defineConfig({
     { name: `${name}-vue`, use: { ...device, baseURL: `${BASE}vue/` } },
     // The Svelte fixture (`fixtures/svelte`), built into the same preview server at `/svelte/`.
     { name: `${name}-svelte`, use: { ...device, baseURL: `${BASE}svelte/` } },
+    // The Solid example (`examples/solid`, core only, no adapter package), at `/solid/`. It
+    // implements the driver for vertical element-scrolled lists, so it runs these specs only.
+    {
+      name: `${name}-solid`,
+      testMatch: /\/(prepend|resize|scrollTo)\.spec\.ts$/,
+      use: { ...device, baseURL: `${BASE}solid/` },
+    },
   ]),
   webServer: {
     // Builds the packages, then development builds of the fixture for React 19
@@ -39,6 +46,7 @@ export default defineConfig({
       'pnpm build && pnpm -C fixtures/react run build:dev && ' +
       'pnpm -C fixtures/react18 run build:dev && pnpm -C fixtures/vue run build:dev && pnpm -C fixtures/vue run build && ' +
       'pnpm -C fixtures/svelte run build:dev && ' +
+      'pnpm -C examples/solid run build:dev && pnpm -C examples/vanilla run build && ' +
       `pnpm -C fixtures/react run preview --port ${PORT} --strictPort`,
     url: BASE,
     reuseExistingServer: !isCI,
