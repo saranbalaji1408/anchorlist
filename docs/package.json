@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vitepress dev",
-    "build": "vitepress build",
+    "build": "vitepress build && pnpm -C ../examples/compare run build:docs",
     "preview": "vitepress preview",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'examples/compare/**'
+      - 'packages/*/src/**'
       - 'packages/*/package.json'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
@@ -36,6 +38,8 @@ jobs:
         run: printf '%s' "$INDEXNOW_KEY" > "docs/public/$INDEXNOW_KEY.txt"
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
+      # The demo (examples/compare, copied into the site at /demo/) imports the built packages.
+      - run: pnpm build
       - run: pnpm docs:build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

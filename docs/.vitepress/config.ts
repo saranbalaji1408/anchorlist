@@ -174,6 +174,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'API', link: '/api/' },
       { text: 'Compare', link: '/compare/tanstack-virtual' },
+      { text: 'Demo', link: '/compare/demo' },
     ],
     sidebar: [
       {
@@ -202,6 +203,7 @@ export default defineConfig({
           { text: 'vs TanStack Virtual', link: '/compare/tanstack-virtual' },
           { text: 'vs react-virtuoso', link: '/compare/react-virtuoso' },
           { text: 'Chat benchmark', link: '/compare/benchmark' },
+          { text: 'Side-by-side demo', link: '/compare/demo' },
         ],
       },
       { text: 'API', items: [{ text: 'Reference', link: '/api/' }] },
