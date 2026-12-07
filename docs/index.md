@@ -6,7 +6,7 @@ description: anchorlist is a tiny virtual list for React, Vue and Svelte with st
 hero:
   name: anchorlist
   text: A virtual list that keeps its place
-  tagline: For React, Vue and Svelte: chat lists and reverse infinite scroll without scroll jump, infinite feeds and dynamic heights. A zero-dependency core with a 4.5 kB gzip budget.
+  tagline: "For React, Vue and Svelte: chat lists and reverse infinite scroll without scroll jump, infinite feeds and dynamic heights. A zero-dependency core with a 4.5 kB gzip budget."
   actions:
     - theme: brand
       text: Get started
