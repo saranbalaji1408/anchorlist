@@ -9,7 +9,7 @@ const BASE = '/anchorlist/'
 const SITE_URL = `${SITE_ORIGIN}${BASE}`
 const REPO_URL = 'https://github.com/saranbalaji1408/anchorlist'
 const SITE_NAME = 'anchorlist'
-const SITE_TITLE = 'anchorlist, a React virtual list with stable scroll anchoring'
+const SITE_TITLE = 'anchorlist: virtual list for React, Vue and Svelte with stable scroll anchoring'
 const SITE_DESCRIPTION =
   'anchorlist is a tiny virtual list for React, Vue and Svelte with stable scroll anchoring: chat lists and reverse infinite scroll without scroll jump, infinite feeds and dynamic item heights.'
 // TODO(og-image): replace the static placeholder with per-page build-time OG images
@@ -21,7 +21,7 @@ type VitePlugins = NonNullable<NonNullable<UserConfig['vite']>['plugins']>
 const llmsPlugins = llmstxt({
   domain: SITE_ORIGIN,
   title: SITE_NAME,
-  description: 'A virtual list for React with stable scroll anchoring (chat, reverse infinite scroll, feeds, dynamic heights).',
+  description: 'A virtual list for React, Vue and Svelte with stable scroll anchoring (chat, reverse infinite scroll, feeds, dynamic heights).',
   details: [
     'anchorlist v0.6 ships `@anchorlist/core` (framework-agnostic engine, zero dependencies),',
     '`@anchorlist/react`, `@anchorlist/vue` and `@anchorlist/svelte`; the unscoped `anchorlist` package re-exports core and React.',
