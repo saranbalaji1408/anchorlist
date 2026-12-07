@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import { makeItems, rng, type Item } from './data'
-import { LISTS, renders, type Lib } from './lists'
+import { makeItems, rng, type Item } from '@anchorlist/compare/data'
+import { LISTS, renders, type Lib } from '@anchorlist/compare/lists'
 
 /** What the runner drives in the page (`window.__bench`). */
 export interface Bench {
