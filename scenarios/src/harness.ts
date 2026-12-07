@@ -42,6 +42,7 @@ const FRAMEWORKS: ReadonlyArray<readonly [suffix: string, version: RegExp]> = [
   ['-react18', /^18\./],
   ['-vue', /^3\./],
   ['-svelte', /^5\./],
+  ['-solid', /^1\./],
 ]
 
 /** Asserts that the loaded fixture page runs the framework of the current project. */

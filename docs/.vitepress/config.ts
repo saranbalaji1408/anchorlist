@@ -193,6 +193,7 @@ export default defineConfig({
           { text: 'Grid and masonry', link: '/guide/virtual-grid-masonry' },
           { text: 'Vue', link: '/guide/vue' },
           { text: 'Svelte', link: '/guide/svelte' },
+          { text: 'Headless (any framework)', link: '/guide/headless' },
         ],
       },
       {

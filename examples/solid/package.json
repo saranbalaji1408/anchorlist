@@ -1,0 +1,21 @@
+{
+  "name": "@anchorlist/example-solid",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Solid example on @anchorlist/core alone (no adapter package), driven by the shared scenarios at /solid/ on the React fixture's preview server.",
+  "scripts": {
+    "dev": "vite",
+    "build:dev": "vite build --mode development",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anchorlist/core": "workspace:*",
+    "solid-js": "^1.9.20"
+  },
+  "devDependencies": {
+    "vite": "^8.3.4",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}
