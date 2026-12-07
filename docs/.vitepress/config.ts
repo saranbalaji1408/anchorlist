@@ -116,7 +116,11 @@ export default defineConfig({
   base: BASE,
   cleanUrls: true,
   lastUpdated: true,
-  sitemap: { hostname: SITE_URL },
+  sitemap: {
+    hostname: SITE_URL,
+    // The side-by-side demo (examples/compare) is a separate app copied to /demo/, not a Markdown page.
+    transformItems: (items) => [...items, { url: 'demo/' }],
+  },
 
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
