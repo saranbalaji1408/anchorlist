@@ -30,7 +30,18 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
           registry-url: https://registry.npmjs.org
-      # npm trusted publishing (OIDC) requires npm >= 11.5.1; no NPM_TOKEN is used.
+      # The first publish of a new package needs a token: NPM_TOKEN, used only while
+      # NPM_FIRST_PUBLISH is 'true'. Every later publish uses trusted publishing (OIDC).
+      - name: Check the first-publish token
+        env:
+          HAS_NPM_TOKEN: ${{ secrets.NPM_TOKEN != '' }}
+          NPM_FIRST_PUBLISH: ${{ vars.NPM_FIRST_PUBLISH }}
+        run: |
+          if [ "$HAS_NPM_TOKEN" = "true" ] && [ "$NPM_FIRST_PUBLISH" != "true" ]; then
+            echo "::error::NPM_TOKEN is still set on the npm-publish environment. Delete it: releases use trusted publishing. Set the NPM_FIRST_PUBLISH variable to 'true' only for the first publish."
+            exit 1
+          fi
+      # npm trusted publishing (OIDC) requires npm >= 11.5.1.
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
@@ -40,12 +51,13 @@ jobs:
         uses: changesets/action@v2
         with:
           version: pnpm changeset version
-          publish: pnpm changeset publish
+          publish: pnpm run release:publish
           title: 'chore: version packages'
           commit: 'chore: version packages'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # First publish only: a new package cannot use trusted publishing until it exists on npm.
-          # Remove the NPM_TOKEN environment secret after 0.1.0; later releases use OIDC.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # release:publish passes this to npm as NODE_AUTH_TOKEN; the version-PR path never reads it.
+          # After 0.1.0, delete the NPM_TOKEN secret and the NPM_FIRST_PUBLISH variable together.
+          NPM_FIRST_PUBLISH_TOKEN: ${{ vars.NPM_FIRST_PUBLISH == 'true' && secrets.NPM_TOKEN || '' }}
           NPM_CONFIG_PROVENANCE: 'true'
