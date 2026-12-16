@@ -75,10 +75,10 @@ Through `elementScroller`, the engine writes only these:
 
 | Where | What | When |
 | --- | --- | --- |
-| Scroll container | `scrollTop` (`scrollLeft` when horizontal) | Every correction, in whole pixels |
-| List | `padding-top` and `padding-bottom` (the spacers) | Every commit and every pass |
+| Scroll container | `scrollTop` (`scrollLeft` when horizontal) | Every correction that is not deferred, in whole pixels |
+| List | Main-axis padding (the spacers): `padding-top` and `padding-bottom`; `padding-left` and `padding-right` with `HORIZONTAL`; `padding-right` and `padding-left` with `rtlScroller` | Every commit and every pass |
 | Each row | `data-index`, `aria-posinset`, `aria-setsize` (`-1` with `hasMoreStart` or `hasMoreEnd`) | Every commit, through `setIndex` |
-| Content wrapper | `transform: translateY(…)` | Only while a correction is deferred: touch or momentum scrolling on iOS and iPadOS, or rubber-band overscroll. It is cleared when the correction is committed to the offset. |
+| Content wrapper | `transform: translateY(…)`; `translateX(…)` when horizontal, with the value negated for `rtlScroller` | Only while a correction is deferred: touch or momentum scrolling on iOS and iPadOS, or rubber-band overscroll. A deferred correction of 0.25 px or less is not written. The transform is cleared when the correction is committed to the offset. |
 
 Do not pass the index to rows yourself. Because the engine writes the indices, a prepend changes
 no row content, and a binding that keeps row nodes by key updates nothing in them.
@@ -227,11 +227,18 @@ export class ChatList implements AfterViewInit, OnDestroy {
   rows: Message[] = []
   private cdr = inject(ChangeDetectorRef)
   private v = createVirtualizer(this.options(), {
-    render: (sync) => (this.busy ? (this.dirty = true) : sync ? this.flush() : setTimeout(() => this.flush())),
+    render: (sync) => {
+      if (this.busy) this.dirty = true
+      else if (sync) this.flush()
+      else this.timer ??= setTimeout(() => ((this.timer = undefined), this.flush()))
+    },
   })
   private busy = false
   private dirty = false
   private attached = false
+  private destroyed = false
+  private timer: ReturnType<typeof setTimeout> | undefined
+  private registered = new Map<Key, Element>()
 
   private options(): VirtualizerOptions {
     const items = this.items
@@ -239,6 +246,7 @@ export class ChatList implements AfterViewInit, OnDestroy {
   }
 
   private flush(): void {
+    if (this.destroyed) return
     this.busy = true
     do {
       this.dirty = false
@@ -250,15 +258,39 @@ export class ChatList implements AfterViewInit, OnDestroy {
         this.v.attach(elementScroller({ element, list, content }))
         this.attached = true
       }
-      // Register rows by data-key here (see the Solid example), then:
+      this.register(plan)
       this.v.commit(plan)
     } while (this.dirty)
     this.busy = false
   }
 
+  /** Pairs rows with plan keys by `data-key`, never by position, as the Solid example does. */
+  private register(plan: Plan): void {
+    const keys = new Map<string, Key>()
+    for (let i = plan.start; i <= plan.end; i++) {
+      const key = plan.options.getKey(i)
+      keys.set(String(key), key)
+    }
+    const seen = new Set<Key>()
+    for (const el of this.list.nativeElement.children) {
+      const key = keys.get(el.getAttribute('data-key')!)
+      if (key === undefined) continue
+      seen.add(key)
+      if (this.registered.get(key) !== el) {
+        this.registered.set(key, el)
+        this.v.measureElement(el, key)
+      }
+    }
+    this.registered.forEach((_, key) => seen.has(key) || (this.registered.delete(key), this.v.measureElement(null, key)))
+  }
+
   ngAfterViewInit(): void { this.flush() }
   ngOnChanges(): void { if (this.attached) queueMicrotask(() => this.flush()) }
-  ngOnDestroy(): void { this.v.destroy() }
+  ngOnDestroy(): void {
+    this.destroyed = true
+    clearTimeout(this.timer)
+    this.v.destroy()
+  }
 }
 ```
 
