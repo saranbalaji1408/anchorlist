@@ -116,7 +116,11 @@ export default defineConfig({
   base: BASE,
   cleanUrls: true,
   lastUpdated: true,
-  sitemap: { hostname: SITE_URL },
+  sitemap: {
+    hostname: SITE_URL,
+    // The side-by-side demo (examples/compare) is a separate app copied to /demo/, not a Markdown page.
+    transformItems: (items) => [...items, { url: 'demo/' }],
+  },
 
   head: [
     ['meta', { name: 'theme-color', content: '#0f766e' }],
@@ -174,6 +178,7 @@ export default defineConfig({
       { text: 'Guide', link: '/guide/getting-started' },
       { text: 'API', link: '/api/' },
       { text: 'Compare', link: '/compare/tanstack-virtual' },
+      { text: 'Demo', link: '/compare/demo' },
     ],
     sidebar: [
       {
@@ -202,6 +207,7 @@ export default defineConfig({
           { text: 'vs TanStack Virtual', link: '/compare/tanstack-virtual' },
           { text: 'vs react-virtuoso', link: '/compare/react-virtuoso' },
           { text: 'Chat benchmark', link: '/compare/benchmark' },
+          { text: 'Side-by-side demo', link: '/compare/demo' },
         ],
       },
       { text: 'API', items: [{ text: 'Reference', link: '/api/' }] },

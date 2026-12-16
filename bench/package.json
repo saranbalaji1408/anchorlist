@@ -12,6 +12,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
+    "@anchorlist/compare": "workspace:*",
     "@tanstack/react-virtual": "3.14.14",
     "anchorlist": "workspace:*",
     "react": "^19.3.0",

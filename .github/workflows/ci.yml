@@ -50,6 +50,7 @@ jobs:
           - { name: Vue, suffix: '-vue' }
           - { name: Svelte, suffix: '-svelte' }
           - { name: Solid (core only), suffix: '-solid' }
+          - { name: Compare demo, suffix: '-compare' }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6

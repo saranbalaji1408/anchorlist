@@ -1,0 +1,34 @@
+{
+  "name": "@anchorlist/compare",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Side-by-side demo: anchorlist, @tanstack/react-virtual, react-virtuoso and a plain DOM list in chat, feed and log scenarios. Its lists are also the benchmark's lists.",
+  "exports": {
+    "./lists": "./src/lists/lists.tsx",
+    "./data": "./src/lists/data.ts"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:docs": "vite build --outDir ../../docs/.vitepress/dist/demo --emptyOutDir",
+    "build:e2e": "vite build --outDir ../../fixtures/react/dist/anchorlist/demo --emptyOutDir",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "3.14.14",
+    "anchorlist": "workspace:*",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-virtuoso": "4.18.16"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.4"
+  }
+}
