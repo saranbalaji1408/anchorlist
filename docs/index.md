@@ -1,12 +1,12 @@
 ---
 layout: home
-title: anchorlist, a React virtual list with stable scroll anchoring
-description: anchorlist is a tiny virtual list for React with stable scroll anchoring. Build chat lists and reverse infinite scroll without scroll jump, infinite feeds and lists with dynamic item heights.
+title: "anchorlist: virtual list for React, Vue and Svelte with stable scroll anchoring"
+description: anchorlist is a tiny virtual list for React, Vue and Svelte with stable scroll anchoring. Build chat lists and reverse infinite scroll without scroll jump, infinite feeds and lists with dynamic item heights.
 
 hero:
   name: anchorlist
   text: A virtual list that keeps its place
-  tagline: React chat lists and reverse infinite scroll without scroll jump, infinite feeds and dynamic heights. A zero-dependency core with a 4.5 kB gzip budget.
+  tagline: "For React, Vue and Svelte: chat lists and reverse infinite scroll without scroll jump, infinite feeds and dynamic heights. A zero-dependency core with a 4.5 kB gzip budget."
   actions:
     - theme: brand
       text: Get started
