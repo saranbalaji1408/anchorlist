@@ -23,7 +23,8 @@
     "docs:dev": "pnpm --filter @anchorlist/docs dev",
     "docs:build": "pnpm --filter @anchorlist/docs build",
     "bench": "pnpm --filter @anchorlist/bench bench",
-    "changeset": "changeset"
+    "changeset": "changeset",
+    "release:publish": "NODE_AUTH_TOKEN=\"${NPM_FIRST_PUBLISH_TOKEN:-$NODE_AUTH_TOKEN}\" changeset publish"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^1.0.1",
